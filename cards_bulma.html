@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulma Card - 3D Premium Edition</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    
+    <style>
+        /* ==========================================
+           COLOR PALETTE & DARK THEME
+           ========================================== */
+        :root {
+            --deep-navy: #0f172a;
+            --sky-blue: #0ea5e9;
+            --neon-purple: #8b5cf6; /* Added for the gradient glow */
+            --slate-white: #f8fafc;
+        }
+
+        body {
+            /* Dark background so the glowing border pops */
+            background: linear-gradient(135deg, var(--deep-navy), #1e293b); 
+            min-height: 100vh; 
+            padding: 4rem 1.5rem;
+        }
+
+        .main-heading {
+            color: var(--slate-white);
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        /* ==========================================
+           3D CONTAINER & FLOATING ANIMATION
+           ========================================== */
+        .perspective-container {
+            /* Creates the 3D space */
+            perspective: 1000px; 
+            padding: 20px;
+        }
+
+        .premium-card {
+            /* Tells the card to preserve 3D layers inside it */
+            transform-style: preserve-3d;
+            position: relative;
+            background-color: white;
+            border-radius: 16px;
+            
+            /* Continuous floating animation */
+            animation: floatCard 6s ease-in-out infinite;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes floatCard {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); } /* Floats up */
+            100% { transform: translateY(0px); }
+        }
+
+        /* What happens when you hover the card */
+        .perspective-container:hover .premium-card {
+            animation-play-state: paused; /* Stops floating */
+            /* Tilts the card back in 3D space */
+            transform: rotateX(8deg) rotateY(-8deg) scale(1.02); 
+            box-shadow: -20px 20px 30px rgba(0,0,0,0.5);
+        }
+
+        /* ==========================================
+           ANIMATED GLOWING BORDER
+           ========================================== */
+        .premium-card::before {
+            content: "";
+            position: absolute;
+            /* Make it slightly larger than the card to act as a border */
+            inset: -4px; 
+            border-radius: 20px; /* Slightly larger radius than the card */
+            
+            /* Animated gradient */
+            background: linear-gradient(45deg, var(--sky-blue), var(--neon-purple), var(--sky-blue));
+            background-size: 200% 200%;
+            animation: borderGlow 3s linear infinite;
+            
+            /* Push it behind the white card */
+            z-index: -1; 
+            
+            /* Hidden until hovered */
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Show the glow on hover */
+        .perspective-container:hover .premium-card::before {
+            opacity: 1;
+        }
+
+        /* ==========================================
+           3D POPPING TEXT & IMAGE
+           ========================================== */
+        /* Make sure Bulma's defaults don't hide the 3D effect */
+        .premium-card .card-image,
+        .premium-card .card-content {
+            background: transparent;
+            /* Pushes elements forward by 30px */
+            transform: translateZ(30px); 
+            transition: transform 0.4s ease;
+        }
+
+        /* Push them even further forward on hover to create depth */
+        .perspective-container:hover .premium-card .card-image {
+            transform: translateZ(50px);
+        }
+        .perspective-container:hover .premium-card .card-content {
+            transform: translateZ(70px);
+        }
+
+        /* Gradient Heading inside the card */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--deep-navy) 0%, var(--sky-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        /* Make the Bulma image fit the rounded corners */
+        .card-image img {
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2 class="title is-2 has-text-centered mb-6 main-heading">Requirement 1: 3D Card (Bulma)</h2>
+
+        <div class="columns is-centered">
+            <div class="column is-one-third">
+                
+                <div class="perspective-container">
+                    
+                    <div class="card premium-card">
+                        
+                        <div class="card-image">
+                            <figure class="image is-4by3">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" alt="Code Image">
+                            </figure>
+                        </div>
+                        
+                        <div class="card-content">
+                            <div class="media mb-3">
+                                <div class="media-content">
+                                    <p class="title is-4 gradient-text">Frameworks Mastery</p>
+                                    <p class="subtitle is-6 has-text-info">@cognifyztech</p>
+                                </div>
+                            </div>
+
+                            <div class="content has-text-grey-dark">
+                                <strong>Hover over this card!</strong> Watch as the animated gradient border appears, the card tilts into 3D space, and the text physically separates from the background layer.
+                            </div>
+                            
+                            <button class="button is-info is-fullwidth is-rounded mt-4" style="font-weight: bold; background-color: var(--sky-blue);">
+                                View Project
+                            </button>
+                        </div>
+                        
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

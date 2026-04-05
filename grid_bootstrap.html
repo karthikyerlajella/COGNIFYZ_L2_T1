@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Grid Task - Animated Background</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           CUSTOM COLOR PALETTE
+           ========================================== */
+        :root {
+            --deep-navy: #0f172a;   
+            --sky-blue: #0ea5e9;    
+            --slate-white: #f8fafc; 
+        }
+
+        /* ==========================================
+           ANIMATED PAGE BACKGROUND
+           ========================================== */
+        body {
+            /* Create a gradient using Slate White and very soft tints of Sky Blue */
+            background: linear-gradient(-45deg, #f8fafc, #e0f2fe, #f1f5f9, #bae6fd);
+            background-size: 400% 400%; /* Make the background larger than the screen */
+            animation: smoothBackground 15s ease infinite; /* Animate it slowly over 15 seconds */
+            color: var(--deep-navy); 
+            min-height: 100vh; /* Ensure it covers the whole screen */
+        }
+
+        /* The keyframes that move the background position */
+        @keyframes smoothBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ==========================================
+   ENHANCED PAGE TITLE
+   ========================================== */
+.page-title {
+    font-weight: 800; /* Extra bold for maximum impact */
+    font-size: 2.5rem; /* Make it slightly larger */
+    letter-spacing: 1.5px; /* Adds a clean, modern spacing */
+    
+    /* 1. Gradient Text Effect */
+    background: linear-gradient(135deg, var(--deep-navy) 0%, var(--sky-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text; /* Ensures compatibility */
+    
+    /* 2. Positioning for the accent line */
+    position: relative; 
+    padding-bottom: 20px; 
+}
+
+/* 3. Custom Accent Underline */
+.page-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%; /* Center the line */
+    transform: translateX(-50%); /* Perfectly aligns it */
+    width: 80px; /* Width of the small line */
+    height: 5px; /* Thickness */
+    background: var(--sky-blue);
+    border-radius: 10px; /* Soft, rounded edges */
+}
+
+        /* ==========================================
+           CARD STYLES
+           ========================================== */
+        .custom-card {
+            /* Pure white cards will pop beautifully against the animated background */
+            background-color: #ffffff; 
+            border: 2px solid transparent; 
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, border-color 0.3s ease;
+            /* Add a subtle static shadow so they stand out immediately */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+        }
+
+        .custom-card h4 {
+            color: var(--deep-navy);
+            transition: color 0.3s ease;
+            font-weight: 700;
+        }
+
+        /* Hover Effect */
+        .custom-card:hover {
+            transform: translateY(-10px); 
+            border-color: var(--sky-blue) !important; 
+            box-shadow: 0 15px 30px rgba(14, 165, 233, 0.2) !important; 
+        }
+
+        .custom-card:hover h4 {
+            color: var(--sky-blue) !important; 
+        }
+
+        /* ==========================================
+           ENTRANCE ANIMATIONS
+           ========================================== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.3s; }
+        .delay-3 { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="p-5">
+
+    <div class="container">
+        <h2 class="text-center mb-5 page-title">Requirement 2: Responsive Grid</h2>
+        
+        <div class="row g-4 text-center">
+            
+            <div class="col-12 col-md-4">
+                <div class="p-4 rounded h-100 custom-card fade-in delay-1">
+                    <h4>Animated Body</h4>
+                    <p>Look behind these cards. The background is a CSS gradient smoothly shifting between Slate White and soft Sky Blue.</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="p-4 rounded h-100 custom-card fade-in delay-2">
+                    <h4>Professional Feel</h4>
+                    <p>This animation takes 15 seconds to complete one loop. It adds visual weight without distracting from the text.</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="p-4 rounded h-100 custom-card fade-in delay-3">
+                    <h4>No Extra Files</h4>
+                    <p>By using CSS @keyframes instead of an image or video, your website loads instantly and performs perfectly on mobile.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
